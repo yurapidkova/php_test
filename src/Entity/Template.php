@@ -35,6 +35,7 @@ class Template
     #[ORM\Column(type: 'json')]
     #[Groups(['template_read', 'template_write', 'category_read'])]
     #[Assert\NotBlank]
+    #[Assert\Json]
     private array $preview = [];
 
     /**
@@ -43,6 +44,7 @@ class Template
     #[ORM\Column(type: 'json')]
     #[Groups(['template_read', 'template_write', 'category_read'])]
     #[Assert\NotBlank]
+    #[Assert\Json]
     private array $templateData = [];
 
     #[ORM\ManyToOne(inversedBy: 'templates')]

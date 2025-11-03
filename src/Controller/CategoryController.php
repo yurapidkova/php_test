@@ -91,13 +91,6 @@ class CategoryController extends AbstractController
     #[Route('/{id}', name: 'category_delete', methods: ['DELETE'])]
     public function delete(Category $category): Response
     {
-//        if (!$category->getTemplates()->isEmpty()) {
-//            return new JsonResponse(
-//                ['error' => 'Cannot delete category with associated templates.'],
-//                Response::HTTP_BAD_REQUEST
-//            );
-//        }
-
         $this->em->remove($category);
         $this->em->flush();
 

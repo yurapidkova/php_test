@@ -30,7 +30,7 @@ class Category
     #[Groups(['category_read', 'category_write'])]
     private ?string $displayName = null;
 
-    #[ORM\OneToMany(mappedBy: 'category', targetEntity: Template::class, cascade: ['persist', 'remove'])]
+    #[ORM\OneToMany(mappedBy: 'category', targetEntity: Template::class)]
     #[Groups(['category_read'])]
     private Collection $templates;
 

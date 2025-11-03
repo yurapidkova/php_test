@@ -26,8 +26,6 @@ final class ApiExceptionListener
         }
 
         $exception = $event->getThrowable();
-        echo $exception->getMessage();
-        die();
 
         $statusCode = $exception instanceof HttpExceptionInterface
             ? $exception->getStatusCode()
